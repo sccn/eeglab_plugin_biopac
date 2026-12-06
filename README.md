@@ -59,4 +59,4 @@ pytest
 
 ## Licence
 
-GNU General Public License, version 2 or later, as stated in the source files.
+BSD 2-Clause, the licence of EEGLAB (see `LICENSE`).
