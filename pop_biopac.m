@@ -1,17 +1,20 @@
-% pop_biopac() - Read Biosemi 24-bit BDF file 
+% pop_biopac() - Import a BIOPAC AcqKnowledge MATLAB (.mat) export
 %
 % Usage:
 %   >> EEG = pop_biopac;             % an interactive window pops up
 %   >> EEG = pop_biopac( filename ); % no pop-up window 
 %
 % Inputs:
-%   filename       - BIOPAC MATLAB file
+%   filename       - BIOPAC MATLAB file, saved from AcqKnowledge with
+%                    "Save as" and the MATLAB format. It contains the
+%                    variables data, labels, isi and isi_units.
+%                    Use BIOSIG to import BIOPAC .ACQ files.
 % Outputs:
 %   EEG            - EEGLAB data structure
 %
 % Author: Arnaud Delorme, SCCN, UCSD, 2011-
 %
-% See also: openbdf(), biopac()
+% See also: eeglab(), pop_biosig()
 
 % Copyright (C) Arnaud Delorme, SCCN, UCSD, 2011-
 %
@@ -55,11 +58,17 @@ end;
 EEG = eeg_emptyset;
 EEG.data = tmp.data';
 for index = 1:size(tmp.labels,1)
-    EEG.chanlocs(index).labels = tmp.labels(index,:);
+    EEG.chanlocs(index).labels = deblank(tmp.labels(index,:)); % padded with null characters
 end;
 if strcmpi(tmp.isi_units, 'ms')
     EEG.srate = 1000/tmp.isi;
 elseif strcmpi(tmp.isi_units, 's')
     EEG.srate = 1/tmp.isi;
+else
+    error('Unknown unit ''%s'' for the sample interval (isi_units)', tmp.isi_units);
 end;
+EEG.nbchan = size(EEG.data,1);
+EEG.pnts   = size(EEG.data,2);
+EEG.trials = 1;
+EEG = eeg_checkset(EEG);
 command = sprintf('EEG = pop_biopac(''%s'');', filename);

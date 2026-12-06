@@ -9,17 +9,13 @@
 %   catchstrs  - [struct] "catch" strings for menu callbacks.
 %
 % Notes:
-%   This plugins consist of the following Matlab files:
+%   This plugin adds File > Import data > From BIOPAC MATLAB files. The Python
+%   version for EEGPrep is in the folder eeglab_plugin_biopac of the same
+%   repository.
 %
-% Create a plugin:
-%   For more information on how to create an EEGLAB plugin see the
-%   help message of eegplugin_besa() or visit http://www.sccn.ucsd.edu/eeglab/contrib.html
+% Author: Arnaud Delorme (SCCN, UCSD)
 %
-% Author: Arnaud Delorme (SCCN, UCSD) and Daren Weber (DNL, UCSF)
-%         for the EEGLAB interface. Fredrick Carver (NIH) and Daren Weber for
-%         the CTF Matlab reading functions.
-%
-% See also: pop_ctf_read(), ctf_read(), ctf_readmarkerfile()
+% See also: pop_biopac()
 
 % Copyright (C) 2003 Arnaud Delorme, Salk Institute, arno@salk.edu
 %
@@ -39,7 +35,7 @@
 
 function vers = eegplugin_biopac(fig, trystrs, catchstrs)
 
-    vers = 'biopac1.00';
+    vers = 'biopac1.1';
     if nargin < 3
         error('eegplugin_biopac requires 3 arguments');
     end;
