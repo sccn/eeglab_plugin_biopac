@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eeglab_plugin_biopac"
+version = "1.1"
+description = "Import BIOPAC AcqKnowledge MATLAB data files into EEGPrep (Python version of the EEGLAB biopac plugin)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-2.0-or-later"
+authors = [{ name = "Arnaud Delorme", email = "eeglab@sccn.ucsd.edu" }]
+dependencies = [
+  "eegprep>=0.5.0",
+  "numpy",
+  "scipy",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/sccn/eeglab_plugin_biopac"
+
+# The manifest EEGPrep reads to add the plugin's menu and function.
+[project.entry-points."eeglab.plugins"]
+biopac = "eeglab_plugin_biopac:eeglab_plugin.json"
+
+# The MATLAB plugin sits at the root of this repository: name the Python package explicitly.
+[tool.setuptools]
+packages = ["eeglab_plugin_biopac"]
+
+[tool.setuptools.package-data]
+eeglab_plugin_biopac = ["eeglab_plugin.json", "help/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
