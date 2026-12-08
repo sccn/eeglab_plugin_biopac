@@ -19,8 +19,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # Until EEGPrep 0.6.0 (the first with plugins) is on PyPI, test against the branch that adds them (sccn/eegprep#1135). Use develop once it is merged, then PyPI.
-      - run: python -m pip install "eegprep @ git+https://github.com/sccn/eegprep@agent/plugin-framework"
+      # Until EEGPrep 0.6.0 (the first with plugins) is on PyPI, test against develop, which has them since sccn/eegprep#1135. Use PyPI once 0.6.0 is released.
+      - run: python -m pip install "eegprep @ git+https://github.com/sccn/eegprep@develop"
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest
       - run: eegprep-check-plugin eeglab_plugin_biopac
