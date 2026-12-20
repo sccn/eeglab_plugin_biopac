@@ -23,7 +23,7 @@ jobs:
       - run: python -m pip install "eegprep @ git+https://github.com/sccn/eegprep@develop"
       - run: python -m pip install -e ".[test]"
       - run: python -m pytest
-      - run: eegprep-check-plugin eeglab_plugin_biopac
+      - run: eegprep-check-plugin eeglab_biopac
       - name: The wheel holds the Python package only
         shell: bash
         run: |

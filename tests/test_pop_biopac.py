@@ -8,7 +8,7 @@ import pytest
 import scipy.io as sio
 from eegprep.extensions import ExtensionRegistry, ExtensionStatus
 
-from eeglab_plugin_biopac import pop_biopac
+from eeglab_biopac import pop_biopac
 
 DATA = Path(__file__).parent / "data"
 EXPORT = DATA / "biopac_export_2s.mat"
@@ -44,7 +44,7 @@ def test_installed_plugin_is_found_by_eegprep():
     record = registry.get("biopac")
 
     assert record is not None and record.status == ExtensionStatus.INSTALLED, record and record.errors
-    assert record.spec.version == metadata.version("eeglab_plugin_biopac")
+    assert record.spec.version == metadata.version("eeglab_biopac")
     assert [(menu.path, menu.label, menu.action) for menu in record.spec.menus] == [
         (("File", "Import data"), "From BIOPAC MATLAB files", "pop_biopac")
     ]

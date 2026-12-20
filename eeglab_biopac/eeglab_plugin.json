@@ -6,7 +6,7 @@
   "functions": [
     {
       "name": "pop_biopac",
-      "target": "eeglab_plugin_biopac.pop_biopac:pop_biopac",
+      "target": "eeglab_biopac.pop_biopac:pop_biopac",
       "menu": ["File", "Import data"],
       "label": "From BIOPAC MATLAB files",
       "kind": "import"

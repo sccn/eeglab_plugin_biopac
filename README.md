@@ -3,7 +3,10 @@
 This repository holds the same plugin for the two platforms:
 
 - **EEGLAB (MATLAB)**: the `.m` files at the root of the repository.
-- **EEGPrep (Python)**: the package `eeglab_plugin_biopac`.
+- **EEGPrep (Python)**: the package `eeglab_biopac`. Version 1.1 was first
+  published on PyPI as `eeglab_plugin_biopac`, a name that is no longer updated.
+  If you installed it, remove it first (`pip uninstall eeglab_plugin_biopac`):
+  both packages declare the plugin `biopac`, and EEGPrep warns about the duplicate.
 
 Both import the MATLAB (`.mat`) file that BIOPAC AcqKnowledge writes with
 "Save as" and the MATLAB format. The file holds the variables `data`, `labels`,
@@ -26,11 +29,11 @@ Menu: File > Import data > From BIOPAC MATLAB files.
 Install "biopac" from the EEGPrep plugin manager, or with pip:
 
 ```bash
-pip install eeglab_plugin_biopac
+pip install eeglab_biopac
 ```
 
 ```python
-from eeglab_plugin_biopac import pop_biopac
+from eeglab_biopac import pop_biopac
 
 EEG = pop_biopac("recording.mat")
 ```
