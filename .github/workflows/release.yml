@@ -1,0 +1,47 @@
+name: Release on PyPI
+
+# Runs when a version tag such as v1.2 is pushed. It publishes the Python package on
+# PyPI at the version of the MATLAB plugin, with PyPI trusted publishing: PyPI trusts
+# this workflow file of this repository, so no PyPI password or token is stored on GitHub.
+# One-time setup on PyPI (project > Publishing > GitHub): owner sccn, this repository,
+# workflow release.yml, environment pypi. The environment `pypi` of this repository
+# (Settings > Environments) can require a reviewer, who then approves each release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The tag, pyproject.toml and the MATLAB plugin carry the same version
+        run: python .github/check_version.py "$GITHUB_REF_NAME"
+      # The same EEGPrep as in test.yml. Use PyPI once EEGPrep 0.6.0 is released.
+      - run: python -m pip install "eegprep @ git+https://github.com/sccn/eegprep@develop"
+      - run: python -m pip install -e ".[test]" build
+      - run: python -m pytest
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write   # the short-lived identity PyPI checks, instead of a token
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
