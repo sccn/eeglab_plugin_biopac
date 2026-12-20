@@ -10,7 +10,7 @@
 %
 % Notes:
 %   This plugin adds File > Import data > From BIOPAC MATLAB files. The Python
-%   version for EEGPrep is in the folder eeglab_plugin_biopac of the same
+%   version for EEGPrep is in the folder eeglab_biopac of the same
 %   repository.
 %
 % Author: Arnaud Delorme (SCCN, UCSD)

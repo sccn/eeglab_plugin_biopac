@@ -3,7 +3,7 @@
 % Usage: >> make_matlab_reference   % EEGLAB and this plugin must be on the path
 %
 % Writes tests/data/matlab_reference.mat, which the Python test compares with
-% the output of eeglab_plugin_biopac.pop_biopac. Run it again after a change
+% the output of eeglab_biopac.pop_biopac. Run it again after a change
 % to pop_biopac.m and commit the new file.
 
 function make_matlab_reference
